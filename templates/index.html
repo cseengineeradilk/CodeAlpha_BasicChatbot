@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="PyBot - An interactive, modern, and responsive rule-based AI chatbot built with Python, Flask, and Vanilla CSS.">
+    <title>PyBot | Your Coding Assistant</title>
+    <!-- Modern Typography: Plus Jakarta Sans from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Background abstract ambient glow elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="chat-wrapper">
+        <!-- Main Chat Container -->
+        <main class="chat-container" id="chatContainer">
+            <!-- Header Section -->
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="avatar-container">
+                        <div class="bot-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="bot-title-group">
+                        <h1>PyBot</h1>
+                        <span class="bot-status-text">Online &amp; ready to help</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <label class="mode-switch" title="Toggle Online / Offline mode">
+                        <input type="checkbox" id="modeToggle" checked>
+                        <span>Online</span>
+                    </label>
+                    <button class="header-btn" id="clearChatBtn" title="Clear conversation"
+                        aria-label="Clear conversation">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Message Timeline Area -->
+            <section class="chat-timeline" id="chatTimeline" aria-label="Chat messages history">
+                <!-- Welcome/Initial Message -->
+                <div class="message-row bot-row animated-message">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-bubble-wrapper">
+                        <div class="message-bubble">
+                            Hi! I am <strong><i>PyBot</i></strong>, your learning assistant.<br><br>
+                            How can I help you today?
+                        </div>
+                        <span class="message-time" id="welcomeTime">12:00 PM</span>
+                    </div>
+                </div>
+
+                <!-- Bot Typing Indicator (Hidden initially) -->
+                <div class="message-row bot-row typing-row hidden" id="typingIndicator">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-bubble-wrapper">
+                        <div class="message-bubble typing-bubble">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Input Form Section -->
+            <footer class="chat-footer">
+                <form id="chatForm" class="chat-input-form" onsubmit="return false;">
+                    <div class="input-wrapper">
+                        <input type="text" id="userInput"
+                            placeholder="Ask me something about Python, Flask, or coding..." maxlength="300"
+                            autocomplete="off" required aria-label="Chat message input field">
+                        <button type="submit" id="sendBtn" class="send-btn" aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Client-Side Scripts -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
