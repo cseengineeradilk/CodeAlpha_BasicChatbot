@@ -348,6 +348,41 @@ This project demonstrates practical implementation of:
 
 It successfully fulfills the chatbot project requirements while also incorporating several advanced enhancements beyond the basic scope.
 
+## 🌐 Deploying and Using the Chatbot Online
+
+PyBot supports both Offline and Online AI-powered operation.
+
+### Offline Usage
+
+The chatbot can run entirely in Offline Mode using its built-in rule-based knowledge base. No API key or internet connection is required for this mode.
+
+### Online AI Usage
+
+To enable intelligent AI-powered conversations, users can configure their own AI provider API key (such as OpenRouter or any compatible AI API service supported by the application).
+
+Steps:
+
+1. Create an account with an AI provider (e.g., OpenRouter).
+2. Generate your personal API key.
+3. Store the API key securely as an environment variable.
+4. Start the Flask application.
+5. Enable AI Mode from the chatbot interface.
+
+Example:
+
+```bash
+OPENROUTER_API_KEY=your_api_key_here
+```
+
+### Important Note
+
+For security reasons, API keys are not included in this repository.
+
+Anyone who wishes to use the chatbot's Online AI Mode must provide their own valid API key. Without an API key, the chatbot will continue to function normally in Offline Mode using its local knowledge base.
+
+This design follows industry-standard security practices and prevents accidental exposure of private API credentials.
+
+
 ---
 
 # 🛡️ License
